@@ -234,7 +234,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pv{display:block;width:min(74vw,360px);aspect-ratio:4/5;height:auto;margin:14px auto 24px;background:#F9F9F7;box-shadow:0 1px 2px rgba(0,0,0,.07),0 18px 34px -18px rgba(40,30,20,.38)}
 .f{display:flex;flex-direction:column;gap:7px;margin:0 0 18px}
 .lbl{font-size:14px;font-weight:500}
-.in{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+.in{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 16px;font-size:16px;width:100%}
+input[type=date].in{padding-inline:16px 18px}
+input[type=date].in::-webkit-calendar-picker-indicator{margin-left:10px}
 textarea.in{min-height:84px;resize:vertical;line-height:1.6}
 .chips,.seg{display:flex;gap:8px;flex-wrap:wrap}
 .fi{display:flex;justify-content:center;margin:2px 0 14px}.fi .seg{justify-content:center}
@@ -298,7 +300,10 @@ textarea.in{min-height:84px;resize:vertical;line-height:1.6}
 .kph{width:124px;height:124px;border-radius:50%;margin:8px auto 22px;display:grid;place-items:center;overflow:hidden;background:var(--panel);border:1px dashed var(--line);cursor:pointer;position:relative;font-size:15px;color:var(--mute)}
 .kph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kph:focus-within{outline:2px solid var(--ink);outline-offset:3px}
-.kintro{text-align:center;font-size:16px;line-height:1.7;margin:6px 0 4px}
+.kintro{text-align:center;font-size:16px;line-height:1.7;margin:34px 0 6px}
+#kfRestore{margin-bottom:34px!important}
+#kf .kph{margin:0 auto 34px}
+#kf .f{margin-bottom:28px}
 .danger-btn{color:light-dark(#A0402C,#E0907E)}
 </style>
 <div class="sheet" id="kp" role="dialog" aria-modal="true" aria-labelledby="kpT">
