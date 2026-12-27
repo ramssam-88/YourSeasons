@@ -1393,7 +1393,7 @@ $('bkIn').addEventListener('change',async ev=>{
       if(S.mode==='cloud'){
         e.origIds=[];for(const b of origs)e.origIds.push((await S.as.upload(b)).id);
         if(pb)e.pageId=(await S.as.upload(pb)).id;
-        if(tb)e.thumbId=(await S.as.upload(tb)).id;
+        e.thumbId=(await S.as.upload(tb||await shrink(await blobImg(origs[0]),480))).id; /* older pages had no thumbnail: make one */
         if(!pb){const imgs=await Promise.all(origs.map(blobImg));const nb=await makePage(e,imgs);e.pageId=(await S.as.upload(nb)).id;e.fv=FV}
         await S.coll.doc(e.id).set(e);
       }else{

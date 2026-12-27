@@ -36,6 +36,7 @@
   window.__zipSrc='vendor/jszip.min.js';
 
   /* ---- records (pages, kids, settings) ---- */
+  const shown=v=>v?[v.pageId,v.thumbId,v.photoId,!v.thumbId&&v.origIds?v.origIds[0]:null]:[];
   const subs=new Map(); // collection path -> callbacks
   async function list(p){const rows=await tx(['docs'],'readonly',t=>req(t.objectStore('docs').index('p').getAll(p)));return (await rows).map(r=>r.v)}
   const snap=arr=>({docs:arr.map(v=>({id:v&&v.id,data:()=>v}))});
@@ -45,12 +46,12 @@
     return {
       doc(id){const k=p+'\u0001'+id;return {
         async get(){const r=await tx(['docs'],'readonly',t=>req(t.objectStore('docs').get(k)));const v=await r;return {exists:!!v,id,data:()=>v?v.v:undefined}},
-        async set(o){await tx(['docs'],'readwrite',t=>t.objectStore('docs').put({k,p,v:plain(o)}));await preload([o&&o.pageId,o&&o.thumbId,o&&o.photoId]);notify(p)},
+        async set(o){await tx(['docs'],'readwrite',t=>t.objectStore('docs').put({k,p,v:plain(o)}));await preload(shown(o));notify(p)},
         async delete(){await tx(['docs'],'readwrite',t=>t.objectStore('docs').delete(k));notify(p)}
       }},
       onSnapshot(cb,err){
         if(!subs.has(p))subs.set(p,new Set());subs.get(p).add(cb);
-        list(p).then(async arr=>{await preload(arr.flatMap(v=>[v&&v.pageId,v&&v.thumbId,v&&v.photoId]));cb(snap(arr))}).catch(e=>err&&err(e));
+        list(p).then(async arr=>{await preload(arr.flatMap(shown));cb(snap(arr))}).catch(e=>err&&err(e));
         return ()=>subs.get(p).delete(cb);
       }
     };
